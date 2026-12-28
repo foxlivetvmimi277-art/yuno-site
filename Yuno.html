@@ -761,6 +761,98 @@ body:has(dialog[open]) { overflow: hidden }
 }
 .close::before { content: ''; position: absolute; inset: -12px -10px }
 .close::after { content: '×'; font-size: 22px; line-height: 20px }
+#profile-dialog>:is(.bar,.message){position:relative;z-index:2;background:var(--bg)}
+#profile-dialog>.bar{background:var(--bar)}
+.pet-layer{position:fixed;inset:0;pointer-events:none;user-select:none;overflow:hidden;color:var(--yuno);font:2.65px/.96 'JetBrains Mono',monospace;font-weight:600;letter-spacing:0;white-space:pre}
+.pet-layer>*{position:absolute;inset:0 auto auto 0;width:max-content;filter:drop-shadow(0 0 5px var(--glow-wide-yuno)) drop-shadow(0 0 .45px var(--glow-tight-yuno))}
+.pet-layer svg{width:100%;height:100%;stroke:currentColor;stroke-width:2;fill:none;animation:pet-bolt .22s both}
+/* Profile: animate the contents, not the fixed character layer */
+#profile-dialog{background:radial-gradient(ellipse at 95% 100%,#ff8fc412,transparent 72%),var(--bg);border-color:color-mix(in srgb,var(--accent) 46%,var(--bg))}
+#profile-dialog::backdrop{animation:profile-dim .24s ease-out}
+#profile-dialog .bar,#profile-dialog .message{position:relative;z-index:2}
+#profile-dialog .bar{overflow:hidden}
+#profile-dialog .bar::after{content:'';position:absolute;inset:0;pointer-events:none;background:linear-gradient(110deg,transparent 32%,#ffbada25,transparent 68%);animation:profile-light .85s ease-out both}
+#profile-dialog .profile-url{border-left:2px solid var(--accent);padding:7px 10px;background:#ff8fc40b;overflow-wrap:anywhere;animation:profile-rise .32s .06s both}
+#profile-dialog .confirm{animation:profile-rise .32s .14s backwards;transition:filter .18s,transform .18s,box-shadow .18s}
+#profile-dialog .confirm:is(:hover,:focus-visible){filter:brightness(1.1);box-shadow:0 0 18px #ff8fc448}
+#profile-dialog .close::after{transition:transform .28s}
+#profile-dialog .close:hover::after{transform:rotate(90deg)}
+@keyframes profile-dim{from{opacity:0}}
+@keyframes profile-rise{from{opacity:0;transform:translateY(6px)}}
+@keyframes profile-light{from{transform:translateX(-100%)}to{transform:translateX(100%)}}
+/* Secondary motion: pause to look down at the link, then lift the chin. */
+.pet-sprite.pet-side .head,.pet-sprite.pet-peek .head{animation:pet-nod 2.3s 1.52s both}
+@keyframes pet-nod{0%,100%{transform:none}28%,52%{transform:translateY(1%) rotate(5deg)}68%{transform:translateY(-.3%) rotate(-2deg)}}
+.pet-sprite:is(.pet-side,.pet-peek) :is(.lockL,.lockR){animation:pet-settle 1.8s .42s both}
+@keyframes pet-settle{0%,100%{rotate:0deg}30%{rotate:-9deg}63%{rotate:6deg}82%{rotate:-2deg}}
+.pet-sprite:not(.pet-side,.pet-peek) .dress{transform-origin:50% 22%!important;animation:pet-shift 3s ease-in-out infinite}
+@keyframes pet-shift{0%,100%{transform:none}48%{transform:skewX(-.85deg)}}
+.pet-sprite.pet-side::before,.pet-sprite.pet-peek::before{content:'♡';top:8%;left:13%;font-size:5em;animation:pet-heart 1.42s 1.95s both}
+@keyframes pet-heart{0%,100%{opacity:0;transform:translateY(0) scale(.4)}25%{opacity:1;transform:translateY(-.35em) scale(1.15)}50%{opacity:.9;transform:translateY(-.55em) scale(.95)}100%{transform:translateY(-1.25em) scale(.65)}}
+.pet-sprite.pet-peek::after{display:none}
+.pet-sprite,.pet-ghost{transform-origin:0 0}
+.pet-sprite{
+ animation:pet-in .18s steps(2),pet-breathe 2.9s .25s ease-in-out infinite;
+ isolation:isolate;
+}
+/* The sprite is positioned at its centre. Keep the feet planted. */
+@keyframes pet-breathe{
+ 0%,100%{transform:translate3d(-50%,-50%,0) scaleY(1)}
+ 50%{transform:translate3d(-50%,-48.2%,0) scaleY(.982)}
+}
+.pet-sprite::before,.pet-sprite::after{
+ content:'✦';position:absolute;line-height:1;color:var(--yuno);
+ font-size:4em;opacity:0;animation:pet-stardust 2.2s .32s ease-out infinite;
+}
+.pet-sprite::before{left:4%;top:28%}
+.pet-sprite::after{right:5%;top:45%;font-size:3em;animation-delay:1.28s}
+@keyframes pet-stardust{
+ 0%{transform:translateY(0) rotate(0) scale(.2)}
+ 17%{opacity:1;transform:translateY(-.4em) rotate(45deg) scale(1)}
+ 56%,100%{opacity:0;transform:translateY(-1.8em) rotate(110deg) scale(.15)}
+}
+.pet-sprite.pet-side,.pet-sprite.pet-peek{animation:pet-in .18s steps(2),pet-step .31s .4s 4,pet-rest .55s 1.65s ease-out forwards}
+.pet-peek{clip-path:inset(0 0 54%);--lean:-3deg}
+.pet-layer :is(.pet-sprite,.pet-ghost){width:56ch;height:96em;text-align:left}
+.joint{position:absolute;inset:0;white-space:pre;display:block}
+.pet-layer{clip-path:polygon(evenodd,0 0,100% 0,100% 100%,0 100%,0 0,var(--hole,0 0))}
+.armL{--sign:1}.armR{--sign:-1}.thighL{--sign:-1}.thighR{--sign:1}
+.pet-sprite :is(.armL,.armR){animation:swing 2.4s ease-in-out infinite alternate}
+.pet-sprite :is(.kneeL,.kneeR){animation:flex-knee 2s ease-in-out infinite alternate}
+.pet-sprite .elbowL{animation:wave 3.2s .25s ease-in-out infinite}
+.pet-sprite .elbowR{animation:reach 2s ease-in-out infinite alternate}
+@keyframes swing{from{rotate:calc(var(--sign)*-2deg)}to{rotate:calc(var(--sign)*11deg)}}
+@keyframes flex-knee{to{rotate:calc(var(--sign)*-6deg)}}
+.pet-sprite .head{animation:pet-look 3.8s ease-in-out infinite}
+.pet-sprite .lockL,.pet-sprite .lockR{animation:pet-hair 2.7s ease-in-out infinite alternate}
+.pet-sprite .lockR{animation-delay:-.38s;animation-direction:alternate-reverse}
+@keyframes pet-look{0%,18%,100%{rotate:0deg}42%,56%{rotate:-4deg}78%{rotate:1.5deg}}
+@keyframes pet-hair{from{rotate:-3deg}to{rotate:4deg}}
+@keyframes wave{0%,84%,100%{rotate:0deg}31%,55%{rotate:68deg}43%,67%{rotate:52deg}}
+@keyframes reach{to{rotate:-18deg}}
+.pet-sprite:is(.pet-side,.pet-peek) :is(.armL,.armR,.thighL,.thighR){animation:stride .62s .16s 2 ease-in-out}
+.pet-sprite:is(.pet-side,.pet-peek) :is(.kneeL,.kneeR){animation:bend .62s .16s 2 ease-in-out}
+@keyframes stride{25%{rotate:calc(var(--sign)*10deg)}75%{rotate:calc(var(--sign)*-10deg)}}
+@keyframes bend{25%{rotate:calc(var(--sign)*-16deg)}75%{rotate:calc(var(--sign)*16deg)}}
+.pet-side .elbowR{animation:brace .65s 1.1s both}
+.pet-side .elbowL{animation:reach 1s alternate infinite}
+.pet-peek :is(.elbowL,.elbowR){animation:hold .7s 1.1s both}
+@keyframes brace{to{rotate:-61deg}}
+@keyframes hold{to{rotate:calc(var(--sign)*-53deg)}}
+.pet-sprite.pet-peek::after{content:'x$$$$x           x$$$$x';right:28%;top:44%}
+@keyframes pet-hand{to{opacity:1}}
+@keyframes pet-step{50%{transform:translate(-50%,calc(-50% - 5px)) skewX(-2deg)}}
+@keyframes pet-rest{to{transform:skewX(var(--lean,-6deg)) translate(-50%,-50%)}}
+.pet-layer .pet-sprite.perched{animation:pet-in .18s steps(2)}
+.perched .dress{transform:scaleY(.98);transform-origin:50% 50%}
+.pet-sprite .head{filter:drop-shadow(0 0 .18px currentColor)}
+.pet-ghost{animation:pet-fade .3s forwards}
+.pet-ghost div{position:absolute;inset:0;animation:pet-out .12s forwards}
+@keyframes pet-out{to{opacity:0;scale:.94;translate:0 -2px}}
+@keyframes pet-in{from{opacity:0;scale:.94}}
+@keyframes pet-fade{to{opacity:0}}
+@keyframes pet-bolt{0%,100%{opacity:0}15%{opacity:1}}
+@media(max-width:620px){.pet-layer{font-size:2.15px}}
 footer { justify-content: space-between; min-height: 88px; color: var(--faint); font-size: 14px }
 .up { width: 44px; height: 44px; justify-content: center; border: 1px solid var(--line); border-radius: 3px; transition: color .18s, border-color .18s }
 .up .icon { transition: transform .18s }
@@ -1220,6 +1312,355 @@ const profiles = {
   Discord: 'https://discord.com/users/680699599324708864'
 };
 const profileDialog = document.querySelector('#profile-dialog');
+;(()=>{
+const art=`                      :o+ooo;
+                    :+*$XXXX**+i·
+                  ;X$++Xooooo+X*$+
+                .***+o**+oo+++X+o$X
+               .#X++X*$#Xoo+*++X+o$X
+              :#Xo++*$$$*++X$*X+X++#X
+             .$*oXXX$X*$$XX*$**X**++#;
+              i$X$**$$**$*X*$$*$$$Xo$+
+              X***$X$$$$$X*$$$*$$$X+*$x
+              +$**+$$X*##$###*+$#$**$·
+              i#$$$#$$$#$$**$$$#*X*$$·
+               ;*#$#$XXXX**XXXX$*X$+
+                 o#X*$X+XXXXX+$#+**
+                 o#x ;X$***X*$+··**·
+                 X$+   ;#$*$#i  :$#;
+                 $*+   :$*$**;  ;##o
+                .#XX   iXixi+x  x$**
+                ;#X* :+XxiiioX+:+$X$.
+                +$*$$#$XXX+X**##$$+*+o;
+              .X#$**#**$$$$$$**$X*$X$##;
+             .##**X#*+++++X+++X#*+X$$X*#·
+             ;#$++*#$XXXX***X*##$oX##XX#;
+             x#$o+*##*+X*##$$##$*XX*#*X#x
+             +##o;i$#$XX$####*x;X**##XX#+
+             *#*i;.i*#$**##*x:::oi+##XX#X
+             $#o:;;:;+####*;::::::x$#*X#$
+            ·##o....::o$$*i.....:.;*#*+$#·
+            :##X.·····.i*X:·······:*#*+*#.
+            i###o.·····.ii.·······:*#*+*#;
+            o#*#$;················;o$$+X#x
+            X#X##o···..:.::.·····.x+$$XX#+
+            $$X$*+;::i;i:;i;:..··;X#:+#*##.
+           .#$$Xo+:;;;:;;;;:i;:;:x#x i####*
+           x#*#;oo.;;;;;::;;;;;i;i*o .#$$$#o
+           $#$$ Xx:;:::::.:;;::;;;i$: **XX$#:
+          ;#*$+ X;::;;:;;:;;;;;;;;:x* x$+X*#*
+          X#+**·X::::::::::..:::;:::Xi.#++X$#;
+         .#*X#$i+:::::;:.....:::::.:;*.**++*#X
+         x#X*#$*o.::..::.....::.:;:;:oox#X+X$#:
+         $$X#$i;:::...::.....::..:;;:.X+##*+*#X
+        ;#*$#+..::....::....:::...:;:.;**$#*X$#:
+        X#*#$;.:::....:::...:::....::...:o*$**#X
+       ·#$$#o.:::.....:::::::::.....::...:oX$$$#:
+       x#$#*:.:::......::::..::......:....;oX$##X
+       $###x..::.......::.··.:........:...:;o+###i
+      ;#$#X:..:........::.··.:........::...:;+*#$$.
+      X##$i.............:.·.::.:.......::..::o#$$#X
+     o$*#X:.............:.·.:..:.......::..::x#$X*#x
+   .*$+$#x..............:.·.:...........::.:.;*#*+X#:
+  i#$X$#X:..............::...............:::..x$#$*#*
+  +#$##X;................:...............::::..i*##$#·
+  x##$o:·.....·..........:................:::.··:+$$+
+  ;*$x.·...········......:.....··.........:::.···.x$.
+   +o·.·..···········..........··..........::.·····;$i
+  .*···..············..........··...··......:.······.Xo
+  Xi··..··············.........···..···.....:.······ ·$.
+ ;X·.·.···············.....··.····..····....:.·  ·.;x*+
+ *o···....············....:ii:.···..····....·.:ix+XX+i·
+ .oXo;.··...···········..iX$$X:·····........xXX+i:·
+    ;+X+i...:ii;::.....:iX#·o*x:::ixxX+:·..Xx·
+       iX*+ox;:*+ooooxooo*: ;*o++++oo##*++*X
+               o*;ixxxii;X· ·*iiiiiiXX+*$*#.
+               .$i;;;;;;i*·  Xx;iiio*+oox*o
+                X+;i;;;;i*·  x+;iiiX*ooo+$
+                ;*iiiiiii*·  .*oXX**+ooo$i
+                 *x;iiiiiX    **XX$XoooXX
+                 +o;iiiio*    +Xo+*X+oo$.
+                 Xoxiiix*$    ;$o+X*+o*o
+                 *ioxii+#$    ·$++X*++*
+                .*iiiix*#$    .$+++**$;
+                i*iii+*$$$·   i$o++X$X
+                oXio*$*X*$.   o*o+++$+
+                X++$*++X$#:   +X++++$X
+                XX$X+++*##;   *X++++$X
+                *#X++++*#$x  ·$+++++$X
+                X#+++++X#$o  :$++++o*X
+                X$+++++X#*+  i$++++o**
+                +$+++++X$$+  +*++++oX*
+                o$+++++X**x  **+++ooX*
+                :#+++++X*$;  $X+oooo**
+                 +$++ooX*$. .#X+ooo+$*
+                 .$+oooX$*· .#XooooX$+
+                  +$oooX$X   $*oooo*#;
+                  ·$+oo+#+   **ooo+$*
+                   o$oo+#x   X*oooX#i
+                   ·$+o+#:   o*ooo$$
+                    o*oo$:   o*xo+#i
+                    ·$+x$x   *Xxo*$
+                     x*xXX  ·$oxo$o
+                      **$$  ;#XX*$·
+                      X#$#: o####+
+                      Xo*#x **++$o
+                     .X:i++·$oxx*o
+                     ;+::;Xx$oxxXo
+                     xo.::o$*xxxX+
+                     +x:;;;*XxixXX
+                     o+iiix*$++X#+
+                     :*;xo+X+**+++
+                      +o;. Xi·.·Xo
+                           :X··o+`;
+const d=profileDialog,r=Math.random,dist=(a,b)=>Math.hypot(a.x-b.x,a.y-b.y);
+let layer,s,pos,idle,decode,start,ctrl,last;
+function stop(){
+ clearTimeout(fleeTimer);fleeTimer=null;tired=false;escapes=0;
+ clearTimeout(start);clearTimeout(idle);clearInterval(decode);
+ ctrl?.abort();layer?.remove();pos=null;
+}
+function pick(mouse){
+ const b=d.getBoundingClientRect(),w=s.offsetWidth/2,h=s.offsetHeight/2,
+ l=w+17,t=h+17,u=innerWidth-l,v=innerHeight-t;
+ const zones=[[l,t,u,b.top-h-29],[l,b.bottom+h+29,u,v]];
+ if(innerWidth>620)zones.push([l,t,b.left-w-29,v],[b.right+w+29,t,u,v]);
+ for(let i=0;i<80;i++){
+  const [x,y,X,Y]=zones[r()*zones.length|0];if(X<x||Y<y)continue;
+  const p={x:x+r()*(X-x),y:y+r()*(Y-y)};
+  if((!pos||dist(pos,p)>=220)&&(!mouse||dist(mouse,p)>=170))return p;
+ }
+}
+function bolt(a,b){
+ const svg=document.createElementNS('http://www.w3.org/2000/svg','svg');
+ const len=dist(a,b),angle=Math.atan2(b.y-a.y,b.x-a.x);
+ function line(x,y,n,z){
+  const pts=[];
+  for(let i=0;i<=7;i++){
+   const j=i&&i<7?(r()-.5)*Math.min(84,n*.32):0,k=n*i/7;
+   pts.push([x+k*Math.cos(z)-j*Math.sin(z),y+k*Math.sin(z)+j*Math.cos(z)]);
+  }
+  const el=document.createElementNS(svg.namespaceURI,'polyline');
+  el.setAttribute('points',pts.join(' '));svg.append(el);return pts;
+ }
+ const pts=line(a.x,a.y,len,angle);
+ for(const i of [2,5])line(...pts[i],len*(.2+r()*.15),angle+(i===2?1:-1));
+ svg.onanimationend=()=>svg.remove();layer.prepend(svg);
+}
+function pose(node){
+ const parts={};
+ // Figure coordinates in the original 380 x 1080 crop. Nest forearms and calves at their pivots.
+ const layerFor=(key,parent,x,y)=>{
+  const el=document.createElement('span');el.className='joint '+key;
+  el.style.transformOrigin=`${x*100/380}% ${y*100/1080}%`;
+  parent.append(el);parts[key]=el;return el;
+ };
+ node.replaceChildren();
+ for(const right of [false,true]){
+  const k=right?'R':'L';
+  const leg=layerFor('thigh'+k,node,right?215:145,610);
+  layerFor('knee'+k,leg,right?231:140,775);
+ }
+ layerFor('dress',node,180,350);
+ layerFor('head',node,176,172);
+ layerFor('lockL',parts.head,123,126);
+ layerFor('lockR',parts.head,230,126);
+ for(const right of [false,true]){
+  const k=right?'R':'L';
+  const arm=layerFor('arm'+k,node,right?252:108,222);
+  layerFor('elbow'+k,arm,right?283:85,363);
+ }
+ const rows=detail(art.split('\n'));
+ const masks=Object.fromEntries(Object.keys(parts).map(k=>[k,[]]));
+ rows.forEach((line,j)=>{
+  const y=(j+.5)*10.8;
+  const row=Object.fromEntries(Object.keys(parts).map(k=>[k,'']));
+  [...line].forEach((c,i)=>{
+   const x=(i+.5)*380/56;
+   let k='dress';
+   if(y<137 || (y<170 && x>136 && x<214))k='head';
+   else if(y<222 && x>102 && x<138)k='lockL';
+   else if(y<222 && x>217 && x<246)k='lockR';
+   else if(y>648)k=(y>775?'knee':'thigh')+(x<184?'L':'R');
+   else if(y>201&&y<575){
+    const left=y<350?112:112-(y-350)*.29;
+    const right=y<350?242:242+(y-350)*.36;
+    if(x<left||x>right)k=(y>363?'elbow':'arm')+(x<180?'L':'R');
+   }
+   const join=k.startsWith('elbow')&&y<377?'arm'+k.slice(-1):
+    k.startsWith('knee')&&y<789?'thigh'+k.slice(-1):
+    k==='head'&&y>157&&x>152&&x<199?'dress':
+    k.startsWith('thigh')&&y<660?'dress':'';
+   for(const name in row)row[name]+=name===k||name===join?c:' ';
+  });
+  for(const name in row)masks[name].push(row[name].trimEnd());
+ });
+ for(const key in parts)parts[key].prepend(masks[key].join('\n'));
+}
+// Uniform face, ribbons and pleats.
+function detail(rows){
+ const ink=(x,y,t)=>{let line=rows[y].padEnd(56);rows[y]=(line.slice(0,x)+t+line.slice(x+t.length)).trimEnd()};
+ for(let i=5;i<=15;i++)rows[i]=rows[i].replace(/\S.*\S/,v=>'x'.repeat(v.length));
+ for(const x of [14,31]){ink(x,21,'Xx   xX');ink(x,22,'#$X*X$#');ink(x,23,'*x i x*')}
+ for(let j=36;j<58;j++)for(const sign of [-1,1])ink(27+sign*Math.round(4+(j-36)*.43),j,j%3?'i:':'+:');
+ return rows;
+}
+let escapes=0, tired=false, fleeTimer;
+const recentGestures=[];
+function chooseGesture(){
+ const pool=gestures.filter(([name])=>!recentGestures.includes(name));
+ const choice=pool[Math.floor(r()*pool.length)];
+ recentGestures.push(choice[0]);
+ if(recentGestures.length>4)recentGestures.shift();
+ return choice;
+}
+
+function motes(node,out){
+ const box=node.getBoundingClientRect();
+ for(let i=0;i<24;i++){
+  const bit=document.createElement('span');bit.textContent='+:·x'[i%4];
+  const x=box.left+box.width*(.3+.4*r()),y=box.top+box.height*(.12+.75*r());
+  bit.style.cssText=`left:${x}px;top:${y}px;font-size:${6+r()*5}px`;
+  layer.append(bit);
+  bit.animate([{opacity:.9,transform:'none'},{opacity:0,transform:`translate(${100*r()-50}px,${-18-r()*46}px) rotate(80deg)`}],{duration:380+r()*180,direction:out?'normal':'reverse'}).onfinish=()=>bit.remove();
+ }
+}
+function prop(node,name){
+ const mark=(parent,x,y,text)=>{
+  const a=document.createElement('span');a.style.cssText=`position:absolute;left:${x}%;top:${y}%;font:12px monospace;color:var(--yuno);text-shadow:0 0 6px currentColor;translate:-50% -50%`;a.textContent=text;parent.append(a);return a;
+ };
+ if(name==='sleep'){
+  for(let i=0;i<3;i++)mark(node,79,12,i?'z':'Z').animate([{opacity:0},{opacity:1,offset:.27},{opacity:0,transform:'translate(16px,-24px) scale(.65)'}],{duration:1550,delay:770+i*450,fill:'both'});
+  return;
+ }
+ const right=mark(node.querySelector('.elbowR'),92,51,'');
+ if(name==='butterfly'){
+  const bug=mark(right,50,50,'ʚ♦ɞ');bug.style.fontSize='10px';
+  bug.animate([{transform:'translate(-32px,-48px)',opacity:0},{transform:'translate(8px,-24px)',opacity:1,offset:.22},{transform:'translateY(-6px)',offset:.4},{transform:'translateY(-6px)',offset:.68},{transform:'translate(-40px,-52px)',opacity:0}],{duration:3800,fill:'both'});
+  bug.animate([{scale:'1 1'},{scale:'.36 1'}],{duration:145,iterations:26,direction:'alternate'});return;
+ }
+ const left=mark(node.querySelector('.elbowL'),8,51,'');
+ const spark=mark(node,0,0,'✦');const line=mark(node,0,0,'');line.style.cssText+=';height:7px;transform-origin:left center;translate:0 -50%;background:currentColor;clip-path:polygon(0 50%,34% 0,44% 70%,65% 12%,100% 50%,65% 36%,43% 100%,33% 27%)';
+ const start=performance.now();
+ function frame(now){
+  if(!node.isConnected)return;
+  const t=(now-start)/3800;if(t>=1){line.remove();spark.remove();return}
+  const a=left.getBoundingClientRect(),b=right.getBoundingClientRect(),o=node.getBoundingClientRect(),f=.5-.5*Math.cos(t*4*Math.PI);
+  const dx=b.x-a.x,dy=b.y-a.y;
+  line.style.left=a.x-o.x+'px';line.style.top=a.y-o.y+'px';line.style.width=Math.hypot(dx,dy)+'px';line.style.rotate=Math.atan2(dy,dx)+'rad';
+  spark.style.left=a.x-o.x+dx*f+'px';spark.style.top=a.y-o.y+dy*f+'px';line.style.opacity=spark.style.opacity=Math.max(0,Math.min(1,(t-.16)*8,(.88-t)*8));requestAnimationFrame(frame);
+ }requestAnimationFrame(frame);
+}
+// Local rotations: shoulder, elbow, head. Values are relative to the neutral pose.
+const gestures=[
+ ['butterfly',4,-35,5,-71,8],['dance',34,-36,30,-20,-6],['charge',12,-12,-54,54,3],
+ ['bashful',-18,18,-22,22,9],['spin',50,-50,5,-5,3],['sleep',3,-18,0,-144,11],
+ ['stretch',155,-155,12,-12,4],['salute',-14,-24,5,-142,-6],
+ ['shy',-12,12,-126,126,8],['point',12,-65,6,-9,-8],
+ ['hair',24,-12,132,9,7],['hug',-17,17,-88,88,-5],
+ ['balance',72,-72,9,-9,3],['listen',-12,-12,12,-142,12],
+ ['bow',-8,8,-33,33,13],['cheer',112,-112,26,-26,-4]
+];
+function perform(node){
+
+ const [name,...angles]=tired?['tired',-5,5,-15,15,12]:chooseGesture();tired=false;node.dataset.gesture=name;
+ 
+ function turn(part,values,ms=2650){
+  const el=node.querySelector('.'+part);
+  el.style.animation='none';
+  const delay=part.startsWith('elbow')?115:part.startsWith('knee')?75:0;
+  el.animate(values.map(v=>({rotate:v+'deg',easing:'cubic-bezier(.37,0,.63,1)'})),{duration:ms*1.45,delay,fill:'both'});
+ }
+ ['armL','armR','elbowL','elbowR','head'].forEach((part,i)=>{
+  if(name==='bashful'&&i<2)node.prepend(node.querySelector('.'+part));
+  const v=angles[i];turn(part,name==='dance'?[0,v*.65,.12*v,.85*v,.18*v,v*.65,0]:[0,v,v*(name==='cheer'?.76:.96),0]);
+ });
+ if(name==='bow')node.animate([{skew:0,rotate:'0deg'},{rotate:'-9deg'},{rotate:'0deg'}],{duration:3500,easing:'ease-in-out'});
+ const move=(el,frames,duration=2650)=>el.animate(frames,{duration:duration*1.45,easing:'ease-in-out'});
+ if(['charge','sleep','butterfly'].includes(name))prop(node,name);
+ if(name==='dance'||name==='bashful'){
+  const a=name==='dance'?8:3;
+  for(const [side,sign] of [['L',1],['R',-1]]){
+   turn('thigh'+side,[0,sign*a,0,-sign*a,0,sign*a,0]);
+   turn('knee'+side,[0,-sign*a*1.45,0,sign*a*1.45,0,-sign*a,0]);
+  }
+  move(node,[0,-a/3,a/3,-a/3,0].map(v=>({rotate:v+'deg'})));
+ }
+ if(name==='spin'){
+  move(node,[0,38,150,215,322,360].map(v=>({rotate:`y ${v}deg`})),2050);
+  move(node.querySelector('.dress'),[{scale:'1'},{scale:'1.14 1'},{scale:'1'}],2180);
+ }
+ if(name==='tired')move(node,[1,.915,.95,.922,.967,.946,1].map(v=>({transform:`translate(-50%,${50-100*v}%) scaleY(${v}) skewX(${(1-v)*70}deg)`})));
+ if(name==='balance')turn('kneeR',[0,-6,-28,-24,0]);
+ if(r()<2/3){clearTimeout(idle);idle=setTimeout(()=>jump(pick()),4550+r()*1000)}
+}
+function approach(){
+ const b=d.getBoundingClientRect(),w=s.offsetWidth,h=s.offsetHeight;
+ const side=b.left>w+94, top=b.top>h*.46+36;
+ if(!side&&!top)return jump(pick());
+ const x=side?b.left-w/2-2:b.left+b.width*.32,y=side?b.top+54:b.top-h*.46-2;
+ if(side&&y+h/2>innerHeight-18)return jump(pick());
+ jump({x:side?x-64:x+74,y});
+ clearTimeout(idle);
+ s.classList.add(side?'pet-side':'pet-peek');
+ const target=`${x}px ${y}px`;
+ s.animate([{translate:s.style.translate},{translate:target}],{delay:400,duration:1750,easing:'ease-in-out',fill:'forwards'});
+ idle=setTimeout(()=>jump(pick()),4200);
+}
+function jump(p){
+ 
+ if(p){
+  clearInterval(decode);
+  last=performance.now();
+  if(pos){
+   if(s.matches('.pet-side,.pet-peek')){
+    const [x,y]=getComputedStyle(s).translate.split(' ').map(parseFloat);pos={x,y};
+   }
+   const g=s.cloneNode(true);motes(s,true);g.querySelectorAll('span:not(.joint)').forEach(el=>el.remove());g.style.translate=`${pos.x}px ${pos.y}px`;g.className='pet-ghost';
+   if(s.matches('.pet-peek'))g.style.clipPath='inset(0 0 54%)';
+   g.style.overflow='hidden';
+   g.onanimationend=e=>{if(e.target===g)g.remove()};layer.append(g);
+  }
+  bolt(pos||{x:p.x+65,y:p.y-65},p);pos=p;
+  s.replaceWith(s=s.cloneNode());s.removeAttribute('data-gesture');s.className='pet-sprite';s.style.translate=`${p.x}px ${p.y}px`;s.style.transform='translate3d(-50%,-50%,0)';
+  let n=0;
+  const draw=()=>{s.textContent=art.replace(/\S/g,c=>r()<n/6?c:'#$*+.:;Xiox·'[Math.floor(r()*12)]);if(n++===6){clearInterval(decode);pose(s);{motes(s,false);for(const part of ['lockL','lockR','dress']){const el=s.querySelector('.'+part);const a=part==='dress'?2:6;el.animate([0,a,-a*.5,a*.15,0].map(v=>({transform:`skewX(${v}deg)`})),{duration:940,delay:part==='dress'?70:130})}}if(!s.matches('.pet-side,.pet-peek'))perform(s)}};
+  draw();decode=setInterval(draw,40);
+ }
+ clearTimeout(idle);idle=setTimeout(approach,4900+r()*750);
+}
+function init(){
+ if(!d.open||document.hidden)return;
+ ctrl=new AbortController();const opt={signal:ctrl.signal};
+ layer=document.createElement('div');layer.className='pet-layer';layer.setAttribute('aria-hidden','true');d.prepend(layer);
+ s=document.createElement('div');s.className='pet-sprite';s.textContent=art;layer.append(s);
+ const resize=()=>{
+  const {left:L,right:R,top:T,bottom:B}=d.getBoundingClientRect();
+  layer.style.setProperty('--hole',`${L}px ${T}px,${R}px ${T}px,${R}px ${B}px,${L}px ${B}px,${L}px ${T}px`);
+  clearTimeout(fleeTimer);fleeTimer=null;clearInterval(decode);layer.replaceChildren(s);pos=null;s.style.visibility='hidden';
+  const p=pick();if(p)s.style.visibility='';jump(p);
+ };
+ resize();window.addEventListener('resize',resize,opt);
+ document.addEventListener('pointermove',e=>{
+  if(!pos||fleeTimer||e.pointerType==='touch')return;
+   const b=s.getBoundingClientRect();
+   const gapBox=Math.hypot(Math.max(b.left-e.clientX,0,e.clientX-b.right),Math.max(b.top-e.clientY,0,e.clientY-b.bottom));
+   const x=b.x+b.width/2,y=b.y+b.height*(s.matches('.pet-peek')?.23:.5),gap=dist(e,{x,y});
+   const head=s.querySelector('.head');if(head){head.style.transition='transform .24s ease-out';head.style.transform=`rotate(${gap<300?Math.max(-6,Math.min(6,(e.clientX-x)/25)):0}deg)`}
+   if(gapBox<72){
+    const next=pick(e);if(!next)return;
+    clearTimeout(idle);
+    
+    if(++escapes===3){tired=true;escapes=0}
+    jump(next);
+   }
+ },opt);
+}
+function sync(){stop();if(d.open&&!document.hidden)start=setTimeout(init,220)}
+new MutationObserver(sync).observe(d,{attributes:true,attributeFilter:['open']});
+d.addEventListener('close',()=>{if(!d.open)stop()});
+document.addEventListener('visibilitychange',sync);
+})();
 const profileTitle = document.querySelector('#contact-title');
 const profileDescription = document.querySelector('#contact-description');
 const profileLink = document.querySelector('#contact-link');
