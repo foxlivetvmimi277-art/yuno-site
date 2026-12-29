@@ -31,9 +31,10 @@
 
 ## Публикация
 
-Сайт статический, сборка не нужна. Готовая сборка для Cloudflare Pages — папка `cloudflare-pages/` (`index.html` + `assets/Yuno-og.png`), она же архивом `yunodev.ru-pages.zip`.
+Сайт статический, сборка не нужна. Готовая сборка для Cloudflare Pages — папка `cloudflare-pages/` (`index.html`, `assets/Yuno-og.png`, `robots.txt`, `sitemap.xml`), она же архивом `yunodev.ru-pages.zip`.
 
 - Домен: `yunodev.ru` (и `www.yunodev.ru`).
 - Метатеги уже абсолютные: `og:url` и `canonical` → `https://yunodev.ru/`, `og:image` → `https://yunodev.ru/assets/Yuno-og.png`.
 - Cloudflare Pages: проект из папки `cloudflare-pages/`, затем Custom domains → `yunodev.ru` и `www.yunodev.ru`.
 - DNS в REG.RU: `yunodev.ru` → CNAME `yunodev.pages.dev` (или A-запись на IP из панели Pages), `www` → CNAME `yunodev.pages.dev`.
+- Индексация: `robots.txt` ссылается на `https://yunodev.ru/sitemap.xml`; сайт добавлен в Google Search Console и Яндекс.Вебмастер, коды подтверждения владения вставляются в `<head>` `Yuno.html` (и в сборку).
