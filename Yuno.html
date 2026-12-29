@@ -5,15 +5,16 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#15060d">
   <meta name="description" content="Yuno (Николай) — программист. Сайты, программы, Telegram-боты. Открыт для заказов.">
-  <title>yuno.dev — Yuno</title>
+  <title>yunodev.ru — Yuno</title>
+  <meta property="og:url" content="https://yunodev.ru/">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="yuno.dev — Yuno">
+  <meta property="og:title" content="yunodev.ru — Yuno">
   <meta property="og:description" content="Yuno (Николай) — создаю сайты, программы и Telegram-ботов. Открыт для заказов и сотрудничества.">
-  <meta property="og:image" content="assets/Yuno-og.png">
+  <meta property="og:image" content="https://yunodev.ru/assets/Yuno-og.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="Yuno — розовый ASCII-портрет на тёмном фоне">
-  <link rel="canonical" href="Yuno.html">
+  <link rel="canonical" href="https://yunodev.ru/">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='5' fill='%2315060d'/%3E%3Cpath d='M6 10L16 20L6 30M19 30H34' fill='none' stroke='%23ff8fc4' stroke-width='4'/%3E%3C/svg%3E">
   <style>
 /* JetBrains Mono — Google Fonts
@@ -986,7 +987,7 @@ body, .win, .bar, .bar h2, .shell, .shell form, .shell input, .shell button,
   </script>
   <div class="wrap">
     <header>
-      <a class="home" href="#top" aria-label="yuno.dev — профиль"><svg viewBox="0 0 36 28" class="icon" aria-hidden="true"  xmlns="http://www.w3.org/2000/svg"><path d="M3 5 12 14 3 23M16 23H33" fill="none" stroke="currentColor" stroke-width="4"/></svg><b>yuno.dev</b></a>
+      <a class="home" href="#top" aria-label="yunodev.ru — профиль"><svg viewBox="0 0 36 28" class="icon" aria-hidden="true"  xmlns="http://www.w3.org/2000/svg"><path d="M3 5 12 14 3 23M16 23H33" fill="none" stroke="currentColor" stroke-width="4"/></svg><b>yunodev.ru</b></a>
       <nav aria-label="Разделы">
         <a href="#projects" aria-keyshortcuts="1"><kbd>[1]</kbd> Проекты</a>
         <a href="#social" aria-keyshortcuts="2"><kbd>[2]</kbd> Соцсети</a>
@@ -1291,7 +1292,7 @@ body, .win, .bar, .bar h2, .shell, .shell form, .shell input, .shell button,
         </section>
       </div>
     </main>
-    <footer><span>© 2026 yuno.dev</span><a class="up" aria-label="Наверх" href="#top"><svg viewBox="0 0 24 24" class="icon" aria-hidden="true"  xmlns="http://www.w3.org/2000/svg"><path d="M5 11l7-7 7 7M12 4v16" fill="none" stroke="currentColor" stroke-width="1.7"/></svg></a></footer>
+    <footer><span>© 2026 yunodev.ru</span><a class="up" aria-label="Наверх" href="#top"><svg viewBox="0 0 24 24" class="icon" aria-hidden="true"  xmlns="http://www.w3.org/2000/svg"><path d="M5 11l7-7 7 7M12 4v16" fill="none" stroke="currentColor" stroke-width="1.7"/></svg></a></footer>
   </div>
 <dialog id="profile-dialog" aria-labelledby="contact-title" aria-describedby="contact-description">
   <div class="bar">
@@ -1679,7 +1680,10 @@ for (const button of document.querySelectorAll('[data-net]')) {
 }
 profileDialog.querySelector('.close').addEventListener('click', () => profileDialog.close());
 profileDialog.addEventListener('click', event => {
-  if (event.target === profileDialog) profileDialog.close();
+  if (event.target !== profileDialog) return;
+  const rect = profileDialog.getBoundingClientRect();
+  if (event.clientX < rect.left || event.clientX > rect.right ||
+      event.clientY < rect.top || event.clientY > rect.bottom) profileDialog.close();
 });
 
 const splash = document.querySelector('.splash');
@@ -1915,6 +1919,7 @@ for (const name of Object.keys(profiles)) {
   commands.set(name.toLowerCase(), () => openProfile(name));
 }
 const entries = [];
+let draft = '';
 let cursor = 0;
 function execute(value) {
   const key = value.trim().toLowerCase();
@@ -1934,8 +1939,9 @@ command.addEventListener('keydown', event => {
   if (event.key === 'Escape') command.blur();
   if (!['ArrowUp', 'ArrowDown'].includes(event.key)) return;
   event.preventDefault();
+  if (cursor === entries.length) draft = command.value;
   cursor = Math.max(0, Math.min(entries.length, cursor + (event.key === 'ArrowUp' ? -1 : 1)));
-  command.value = entries[cursor] || '';
+  command.value = entries[cursor] ?? draft;
 });
 
 function finishWindowTransition(body) {
@@ -1991,7 +1997,7 @@ for (const link of [...links, document.querySelector('.home'), document.querySel
   });
 }
 document.addEventListener('keydown', event => {
-  if (event.defaultPrevented || event.repeat || event.isComposing ||
+  if (profileDialog.open || event.defaultPrevented || event.repeat || event.isComposing ||
       event.metaKey || event.ctrlKey || event.altKey || event.shiftKey ||
       event.target.isContentEditable || event.target.matches('input, textarea, select')) return;
   if (event.key === '/') {
