@@ -1,4 +1,4 @@
-# yuno.dev — сайт-био Yuno
+# yunodev.ru — сайт-био Yuno
 
 Личный сайт-визитка: ASCII-портрет, терминал, соцсети и будущие проекты.
 
@@ -31,4 +31,9 @@
 
 ## Публикация
 
-Сайт статический: подойдёт любой хостинг (Cloudflare Pages, Netlify, свой сервер). После привязки домена заменить в `Yuno.html` относительные `og:image` и `canonical` на абсолютные URL вида `https://yuno.dev/...`.
+Сайт статический, сборка не нужна. Готовая сборка для Cloudflare Pages — папка `cloudflare-pages/` (`index.html` + `assets/Yuno-og.png`), она же архивом `yunodev.ru-pages.zip`.
+
+- Домен: `yunodev.ru` (и `www.yunodev.ru`).
+- Метатеги уже абсолютные: `og:url` и `canonical` → `https://yunodev.ru/`, `og:image` → `https://yunodev.ru/assets/Yuno-og.png`.
+- Cloudflare Pages: проект из папки `cloudflare-pages/`, затем Custom domains → `yunodev.ru` и `www.yunodev.ru`.
+- DNS в REG.RU: `yunodev.ru` → CNAME `yunodev.pages.dev` (или A-запись на IP из панели Pages), `www` → CNAME `yunodev.pages.dev`.
